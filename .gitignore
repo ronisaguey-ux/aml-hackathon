@@ -55,3 +55,7 @@ htmlcov/
 # Internal working briefs
 *PROMPT.md
 aml-findings-summary.json
+.ldbd_key
+checkpoints/
+model_cache/
+vast-backup/

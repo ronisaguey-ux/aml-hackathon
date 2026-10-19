@@ -83,7 +83,7 @@ class ExecutionRetainer:
 
         # Operational Execution Query Flow:
         top_score = candidates[0][1]
-        relevance_threshold = top_score * 0.70
+        relevance_threshold = top_score * 0.72
 
         # Only consider procedural sessions from top-tier matching candidates
         procedural_sessions = set()
@@ -92,7 +92,7 @@ class ExecutionRetainer:
         for mem, score in candidates[:15]:
             cand_scores[mem["id"]] = score
             sess_id = mem.get("session_id")
-            if sess_id and not sess_id.startswith("sess_distract") and score >= relevance_threshold:
+            if sess_id and score >= relevance_threshold:
                 is_proc = mem.get("is_procedural", 0) or is_procedural_content(mem.get("content", ""))
                 if is_proc:
                     procedural_sessions.add(sess_id)
