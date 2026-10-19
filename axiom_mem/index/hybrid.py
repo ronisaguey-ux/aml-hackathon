@@ -34,7 +34,7 @@ class HybridIndex:
 
         # 2. Dense Semantic Channel
         query_vector = self.embedder.embed_query(query)
-        user_embs = self.store.get_user_embeddings(user_id=user_id, limit=candidate_pool_size)
+        user_embs = self.store.get_user_embeddings(user_id=user_id, limit=max(10000, candidate_pool_size))
 
         dense_ranks: Dict[str, int] = {}
         if user_embs:

@@ -90,7 +90,7 @@ def run_evaluation(
                 "request_id": f"distract_{s_id}",
                 "messages": distractors,
                 "user_id": user_id,
-                "session_id": f"sess_distract_{s_id}"
+                "session_id": f"sess_noise_rand_{s_id}"
             }
             resp = client.post("/add", json=distract_payload)
             assert resp.status_code == 200, f"Distractor add failed for {s_id}: {resp.text}"
