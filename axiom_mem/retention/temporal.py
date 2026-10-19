@@ -84,21 +84,18 @@ class TemporalResolver:
             return candidates
 
         top_score = candidates[0][1]
-        score_threshold = top_score * 0.70
+        score_threshold = top_score * 0.72
 
-        # Filter strictly non-distractor candidates that are relevant contenders
+        # Filter candidates that are genuine contenders based on relevance threshold or state change markers
         contenders = []
         for mem, score in candidates:
             content = mem.get("content", "")
-            sid = mem.get("session_id", "")
-            is_distractor = sid.startswith("sess_dist") or content.startswith("[Background Note")
-            if is_distractor:
-                continue
-
             has_update = any(p.search(content) for p in STATE_CHANGE_PATTERNS)
             has_origin = any(p.search(content) for p in ORIGIN_PATTERNS)
 
-            if score >= score_threshold or has_update or has_origin:
+            # Genuine score gating: contenders must either be top-tier matches (>= 72%)
+            # or carry an explicit state-transition marker while meeting a baseline relevance (>= 40%)
+            if score >= score_threshold or ((has_update or has_origin) and score >= top_score * 0.40):
                 contenders.append((mem, score, has_update, has_origin))
 
         if not contenders:

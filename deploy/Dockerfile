@@ -16,14 +16,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy dependency specifications
-COPY pyproject.toml .
+# Copy package specification and source
+COPY pyproject.toml README.md ./
+COPY axiom_mem/ /app/axiom_mem/
 
-# Install dependencies using pip
+# Install package and dependencies
 RUN pip install --no-cache-dir .
 
-# Copy application source code and scripts
-COPY axiom_mem/ /app/axiom_mem/
+# Copy scripts and deployment configs
 COPY scripts/ /app/scripts/
 COPY deploy/ /app/deploy/
 
