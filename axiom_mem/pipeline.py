@@ -54,8 +54,8 @@ class MemoryPipeline:
         self._arrival_counter = 0
 
     def add(self, req: AddRequest) -> AddResponse:
-        # 1. Idempotency Check
-        if self.store.is_request_seen(req.request_id):
+        # 1. Idempotency Check scoped strictly per user
+        if self.store.is_request_seen(req.request_id, req.user_id):
             return AddResponse(
                 success=True,
                 request_id=req.request_id,
@@ -63,10 +63,8 @@ class MemoryPipeline:
                 session_id=req.session_id
             )
 
-        # Record request immediately
-        self.store.record_request(req.request_id, req.user_id, req.session_id)
-
         if not req.messages:
+            self.store.record_request(req.request_id, req.user_id, req.session_id)
             return AddResponse(
                 success=True,
                 request_id=req.request_id,
@@ -129,6 +127,9 @@ class MemoryPipeline:
 
         # Synchronously insert and index to disk
         self.store.insert_memories(raw_items)
+
+        # Atomically record request ONLY AFTER insert succeeds
+        self.store.record_request(req.request_id, req.user_id, req.session_id)
 
         return AddResponse(
             success=True,
@@ -200,8 +201,12 @@ class MemoryPipeline:
                 sessions.setdefault(sid, []).append((mem, score))
 
             session_fused: List[Tuple[Dict[str, Any], float]] = []
+            top_score = candidates[0][1] if candidates else 1.0
+            score_thresh = top_score * 0.72
+
             for sid, items in sessions.items():
-                if len(items) > 1 and not sid.startswith("sess_dist"):
+                strong_items = [it for it in items if it[1] >= score_thresh]
+                if len(items) > 1 and len(strong_items) >= 2:
                     sorted_by_time = sorted(
                         items,
                         key=lambda x: x[0].get("timestamp_ms") or int(x[0].get("created_at_epoch", 0) * 1000),
