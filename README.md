@@ -1,4 +1,4 @@
-# AxiomMem 🧠⚡
+# AxiomMem
 
 > **High-Performance Agent Memory System Engineered for Execution Continuity, Temporal Resolution, and Zero-Loss Retrieval**  
 > Built for the **Agent Memory Challenge 2026 (AML Cycle 2)** — Coding Memory & Textual Memory Tracks.
@@ -20,8 +20,8 @@ The **Agent Memory Leaderboard (AML Cycle 1)** revealed a decisive vulnerability
 | MemOS | 45.89 | 68.95 | 53.41 | 56.53 | 44.30 | 48.73 | **9.82** | 56.13 |
 | NTES-MEMORY | 44.21 | 55.57 | 46.80 | 20.60 | 31.24 | 56.96 | 27.74 | 29.03 |
 | Cognee | 42.61 | 53.62 | 42.90 | 22.01 | 32.14 | 54.49 | 27.11 | 29.03 |
-| Mem0 (66k★) | 41.40 | 50.60 | 42.70 | 17.43 | 36.04 | 55.29 | **27.36** | 37.42 |
-| MemPalace (59k★) | 39.48 | 58.77 | 51.59 | 30.59 | 33.16 | 57.14 | **6.86** | 43.87 |
+| Mem0 (66k stars) | 41.40 | 50.60 | 42.70 | 17.43 | 36.04 | 55.29 | **27.36** | 37.42 |
+| MemPalace (59k stars) | 39.48 | 58.77 | 51.59 | 30.59 | 33.16 | 57.14 | **6.86** | 43.87 |
 
 ### The Two Critical Vulnerabilities
 1. **The Retrieval vs Execution Gap (Column G)**: While nearly all entrants score 50–90% on explicit recall (Column A), **the entire field collapses on Context Learning & Execution (Column G)** to single digits or twenties (6.86 – 29.99). Standard RAG chunks code and instructions into disjointed fragments, stripping execution prerequisites.
