@@ -1,5 +1,8 @@
 # AxiomMem
 
+
+***NOTE THIS REPO IS NO LONGER MAINTAINED BY ME***
+
 > **High-Performance Agent Memory System Engineered for Execution Continuity, Temporal Resolution, and Zero-Loss Retrieval**  
 > Built for the **Agent Memory Challenge 2026 (AML Cycle 2)** — Coding Memory & Textual Memory Tracks.
 
